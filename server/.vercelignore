@@ -1,0 +1,10 @@
+# 서버를 돌리는 데 필요한 것만 올린다
+.env*
+.venv
+.pytest_cache
+__pycache__
+compose.yaml
+data
+migrations
+alembic.ini
+tests

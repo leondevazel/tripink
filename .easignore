@@ -1,0 +1,12 @@
+# 앱 빌드에 필요한 app 폴더만 올린다
+/server/
+/docs/
+/CLAUDE.md
+.env
+.env.*
+node_modules/
+.expo/
+.claude/
+dist/
+/app/android/
+/app/ios/

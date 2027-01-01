@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ trip.title }}{% endblock %}
+{% block head %}
+<meta name="description" content="{{ about }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tripink">
+<meta property="og:title" content="{{ trip.title }}">
+<meta property="og:description" content="{{ about }}">
+<meta property="og:url" content="{{ address }}">
+<meta property="og:image" content="{{ address }}/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="anonymous"></script>
+<script type="module" src="/static/share.js"></script>
+{% endblock %}
+
+{% macro pictures(photos, name) %}
+<div class="photos">
+  {% for photo in photos %}
+  <a href="{{ photo|large }}"><img src="{{ photo|small }}" alt="{{ t.photo(name, loop.index) }}" loading="lazy" decoding="async"></a>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% block body %}
+<div id="map" role="region" aria-label="{{ t.map }}"></div>
+<main>
+  <header class="intro" data-stop="">
+    <h1>{{ trip.title }}</h1>
+    <p>{{ t.span(trip.start_date, trip.end_date) }}
+      {%- if stops %}, {{ t.places(stops|length) if stops|rejectattr("planned")|list else t.planned_places(stops|length) }}{% endif %}
+      {%- if photo_count %}, {{ t.photos(photo_count) }}{% endif %}</p>
+    {% if not days %}<p>{{ t.no_places }}</p>{% endif %}
+  </header>
+  {% for day in days %}
+  <section class="day day-{{ (day.number - 1) % 8 }}">
+    <h2>{{ t.day(day.number) }} <span>{{ t.date(day.date) }}</span></h2>
+    {% for stop, photos in day.stops %}
+    <article class="stop{{ ' planned' if not stop.arrived_at }}" data-stop="{{ stop.id }}" tabindex="-1">
+      <h3>{{ stop.name }}</h3>
+      <p class="when">
+        {%- set facts = [stop|clock, t.photos(photos|length) if photos else "", "" if stop.arrived_at else t.planned] -%}
+        {{ facts|select|join(", ") }}
+        <a href="https://www.google.com/maps/search/?api=1&amp;query={{ stop.lat }},{{ stop.lng }}" target="_blank" rel="noreferrer">{{ t.google_maps }}</a>
+      </p>
+      {% if stop.memo %}<p class="memo">{{ stop.memo }}</p>{% endif %}
+      {% if photos %}{{ pictures(photos, stop.name) }}{% endif %}
+    </article>
+    {% endfor %}
+    {% if day.loose %}
+    <article class="loose">
+      <p class="when">{{ t.loose(day.loose|length) }}</p>
+      {{ pictures(day.loose, t.day(day.number)) }}
+    </article>
+    {% endif %}
+  </section>
+  {% endfor %}
+  <footer>
+    {{ t.map_data }} <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>, <a href="https://openmaptiles.org/">OpenMapTiles</a>, <a href="https://openfreemap.org/">OpenFreeMap</a><br>
+    {{ t.city_names }} <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.{{ t.lang }}">CC BY 4.0</a>), {{ t.place_names }} <a href="https://www.wikidata.org/">Wikidata</a>
+  </footer>
+</main>
+{% if install_url %}
+<aside class="make">
+  <p>{{ t.made_with }}</p>
+  <a href="{{ install_url }}">{{ t.make }}</a>
+</aside>
+{% endif %}
+<dialog id="viewer" aria-label="{{ t.viewer }}">
+  <div class="pages"></div>
+  <p class="place"></p>
+  <button type="button" aria-label="{{ t.close }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+</dialog>
+<script id="stops" type="application/json">{{ stops|tojson }}</script>
+{% endblock %}

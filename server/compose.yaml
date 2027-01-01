@@ -1,0 +1,22 @@
+# 이 PC에서 개발할 때만 쓰는 데이터베이스와 사진 저장소
+name: travel-map
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: travel
+      POSTGRES_PASSWORD: travel
+      POSTGRES_DB: travel
+    ports: ["127.0.0.1:5440:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+  storage:
+    image: chrislusf/seaweedfs:4.59
+    command: mini -dir=/data -bucket=travel-photos
+    environment:
+      AWS_ACCESS_KEY_ID: travel
+      AWS_SECRET_ACCESS_KEY: travel-local
+    ports: ["127.0.0.1:9440:8333"]
+    volumes: ["storage:/data"]
+volumes:
+  db:
+  storage:

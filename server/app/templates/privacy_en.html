@@ -1,0 +1,69 @@
+{% extends "paper.html" %}
+{% block title %}Privacy Policy{% endblock %}
+{% block paper %}
+<p>tripink draws the route of a trip from the time and location recorded in the photos on your phone. If you are not logged in, your photos and their locations are never sent to our server. Only trips you save after logging in are stored there.</p>
+
+<h2>1. What we collect and why</h2>
+<table>
+  <thead><tr><th>Data</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><th>Kakao user ID and nickname</th><td>Identifying your account and logging you in</td></tr>
+    <tr><th>Trip names and dates, place names and locations, visit times, notes</th><td>Saving and showing your trip map</td></tr>
+    <tr><th>Resized photos, with the time and location they were taken</th><td>Grouping photos by place and showing them on the map</td></tr>
+    <tr><th>Times when you create, plan, group or share a trip</th><td>Usage statistics and improving the service</td></tr>
+  </tbody>
+</table>
+<p>We upload a smaller copy of each photo, and that copy contains no location or device information. We do not collect your current location, your contacts or your KakaoTalk friends. There are no ads, and we do not use an advertising ID.</p>
+
+<h2>2. Shared pages</h2>
+<p>When link sharing is on, anyone who has the link can see the trip name, dates, place names and locations, visit times, notes and photos. Your name is not shown. You can leave out a place with “Hide when sharing” in the app, and you can turn the link off at any time.</p>
+<p>On shared pages we count only views and taps on “Make yours”. We do not identify visitors and do not use cookies.</p>
+
+<h2>3. How long we keep it</h2>
+<p>We keep your data until you delete your account. When you delete a trip, its records and photos are deleted immediately. When you delete your account, all trips, photos, usage records and your Kakao user ID are deleted immediately and cannot be recovered. Recovery copies held by our database provider are deleted after the period that provider sets.</p>
+
+<h2 id="delete">4. Deleting your tripink account and data</h2>
+<ul>
+  <li>In the app: open Settings from the home screen and choose “Delete account”</li>
+  <li>Without the app: send your Kakao nickname and the name of one saved trip to {% if settings.contact %}<a href="mailto:{{ settings.contact }}?subject=Delete%20my%20account">{{ settings.contact }}</a>{% else %}the contact below{% endif %}. We will confirm that the account is yours and then delete it</li>
+</ul>
+<p>All trips, photos, usage records and your Kakao user ID are deleted. Recovery copies held by our database provider are deleted after the period that provider sets.</p>
+
+<h2>5. Service providers and storage outside Korea</h2>
+<table>
+  <thead><tr><th>Provider</th><th>What they do</th><th>Country</th></tr></thead>
+  <tbody>
+    <tr><th><a href="https://neon.com/privacy-policy">Neon</a></th><td>Stores trip records and photos</td><td>Singapore</td></tr>
+    <tr><th><a href="https://vercel.com/legal/privacy-policy">Vercel</a></th><td>Runs the server. May log your IP address and the time of access</td><td>Singapore, United States</td></tr>
+  </tbody>
+</table>
+<p>Data is sent over an encrypted connection when you save a trip and is kept until you delete it. If you do not want your data stored outside Korea, you can use tripink without logging in. Your trips then stay on your phone.</p>
+
+<h2>6. Sharing with third parties</h2>
+<p>We do not sell your data or give it to third parties. The only exception is a lawful request from investigating authorities.</p>
+
+<h2>7. Connections to other services</h2>
+<p>Maps load from OpenFreeMap. Fonts and the map library on shared pages load from jsDelivr. These services may receive your IP address and the map area you are viewing. Login opens on Kakao, and Google Maps links open on Google.</p>
+
+<h2>8. Security</h2>
+<ul>
+  <li>Traffic between the app and the server is encrypted</li>
+  <li>Only you and people with your shared link can open a trip</li>
+  <li>Photo addresses expire after one hour</li>
+</ul>
+
+<h2>9. Your rights</h2>
+<p>You can view, edit and delete saved data in the app. For any other request to access, correct or stop the use of your data, write to the contact below. Children under 14 may not sign up, and we delete such accounts when we learn of them.</p>
+
+<h2>10. Privacy contact</h2>
+{% endblock %}
+{% block after %}
+<p>You can also contact these Korean agencies about privacy.</p>
+<ul>
+  <li><a href="https://privacy.kisa.or.kr">Personal Information Infringement Report Center</a>: 118 within Korea</li>
+  <li><a href="https://www.kopico.go.kr">Personal Information Dispute Mediation Committee</a>: 1833-6972</li>
+</ul>
+
+<h2>11. Changes to this policy</h2>
+<p>We post changes on this page 7 days before they take effect. This is a translation. If it differs from the Korean version, the Korean version applies.</p>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+<main class="paper">
+  <a class="other" href="?lang={{ t.other[0] }}" lang="{{ t.other[0] }}" hreflang="{{ t.other[0] }}">{{ t.other[1] }}</a>
+  <h1>{{ self.title() }}</h1>
+  {% if not settings.operator %}
+  <p class="draft">{{ t.draft }}</p>
+  {% endif %}
+  {% block paper %}{% endblock %}
+  <dl>
+    <dt>{{ t.operator }}</dt><dd>{{ settings.operator or t.before_launch }}</dd>
+    <dt>{{ t.contact }}</dt><dd>{% if settings.contact %}<a href="mailto:{{ settings.contact }}">{{ settings.contact }}</a>{% else %}{{ t.before_launch }}{% endif %}</dd>
+  </dl>
+  {% block after %}{% endblock %}
+</main>
+{% endblock %}

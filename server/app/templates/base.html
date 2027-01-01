@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{ t.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F4F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D131E" media="(prefers-color-scheme: dark)">
+<title>{% block title %}tripink{% endblock %}</title>
+{% for weight in (400, 500, 700) -%}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-kr@5.2.8/{{ weight }}.css">
+{% endfor -%}
+<link rel="stylesheet" href="/static/colors.css">
+<link rel="stylesheet" href="/static/share.css">
+{% block head %}{% endblock %}
+</head>
+<body>
+{% block body %}{% endblock %}
+</body>
+</html>
